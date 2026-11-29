@@ -61,6 +61,20 @@ $bad = Get-ChildItem $stage -Recurse -File |
     Where-Object { $_.Name -match '\.(pdb|log|conf)$' -or $_.Name -eq 'translator.exe' }
 if ($bad) { throw ("forbidden file in package: " + (($bad | ForEach-Object FullName) -join ', ')) }
 
+# ---- self-check: launcher must use relative %~dp0 path, no hardcoded drive paths or UTF-8 BOM ----
+$batPath = Join-Path $stage 'start-translator.bat'
+$batBytes = [System.IO.File]::ReadAllBytes($batPath)
+if ($batBytes.Length -ge 3 -and $batBytes[0] -eq 0xEF -and $batBytes[1] -eq 0xBB -and $batBytes[2] -eq 0xBF) {
+    throw "start-translator.bat must not contain UTF-8 BOM (breaks cmd.exe @echo off)"
+}
+$batText = [System.Text.Encoding]::ASCII.GetString($batBytes)
+if ($batText -notmatch '%~dp0scripts\\bridge\\translator-ui\.exe') {
+    throw "start-translator.bat must launch %~dp0scripts\bridge\translator-ui.exe"
+}
+if ($batText -match '(?i)[a-z]:\\') {
+    throw "start-translator.bat must not contain hardcoded drive paths"
+}
+
 # ---- zip + hash ----
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $stage -DestinationPath $zip

@@ -1,5 +1,5 @@
 PackageIdentifier: SimplestBOT.translate-for-developers
-PackageVersion: 1.7.0
+PackageVersion: 1.7.1
 Installers:
 - Architecture: x64
   InstallerType: zip
@@ -7,7 +7,7 @@ Installers:
   NestedInstallerFiles:
   - RelativeFilePath: scripts\bridge\translator-ui.exe
     PortableCommandAlias: translator
-  InstallerUrl: https://github.com/SimplestBOT/translate-for-developers/releases/download/v1.7.0/translate-for-developers-v1.7.0-portable.zip
+  InstallerUrl: https://github.com/SimplestBOT/translate-for-developers/releases/download/v1.7.1/translate-for-developers-v1.7.1-portable.zip
   InstallerSha256: SHA256_PLACEHOLDER_FILL_ON_RELEASE
   ArchiveBinariesDependOnPath: true
 ManifestType: installer
